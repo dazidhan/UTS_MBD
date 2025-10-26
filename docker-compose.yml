@@ -1,0 +1,29 @@
+version: '3.8'
+
+services:
+  postgres_DhaffaZikrullahRamadhan:
+    image: postgres:15
+    container_name: postgres_DhaffaZikrullahRamadhan
+    restart: always
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+    ports:
+      - "22069:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+
+  pgadmin_DhaffaZikrullahRamadhan:
+    image: dpage/pgadmin4
+    container_name: pgadmin_DhaffaZikrullahRamadhan
+    restart: always
+    environment:
+      PGADMIN_DEFAULT_EMAIL: dhaffazr@gmail.com
+      PGADMIN_DEFAULT_PASSWORD: admin123
+    ports:
+      - "44069:80"
+    depends_on:
+      - postgres_DhaffaZikrullahRamadhan
+
+volumes:
+  postgres_data:
